@@ -2,484 +2,254 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>CAFE 원오리진 (WonOrigin)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카페 원오리진 (WonOrigin) · 공간 대관 & 안내</title>
   <style>
     :root {
-      --forest-dark: #0E190C;
-      --forest: #1B2E17;
-      --moss: #3B5B32;
-      --moss-soft: #E9EFE6;
-      --blossom: #E6C7C8;
-      --cream: #F6F4EE;
-      --ivory: #FFFFFF;
-      --text: #1F281D;
-      --muted: #5C6759;
-      --border: #DCE2D8;
+      --bg-cream: #F6F4EE;
+      --forest-dark: #1B2E17;
+      --moss-green: #3B5B32;
+      --card-bg: #FFFFFF;
+      --text-main: #222820;
+      --text-sub: #5A6357;
+      --border-soft: #E0DDD3;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #E2E6DF;
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
 
-    .app {
+    .container {
       width: 100%;
-      max-width: 440px;
-      background-color: var(--cream);
-      min-height: 100vh;
-      box-shadow: 0 20px 50px rgba(14, 25, 12, 0.16);
+      max-width: 480px;
+      padding: 36px 20px 48px;
       display: flex;
       flex-direction: column;
+      gap: 20px;
     }
 
-    .hero {
-      background:
-        radial-gradient(circle at 82% 24%, rgba(230, 199, 200, 0.16), transparent 42%),
-        radial-gradient(circle at 18% 80%, rgba(59, 91, 50, 0.45), transparent 55%),
-        linear-gradient(160deg, var(--forest-dark) 0%, var(--forest) 100%);
-      color: #F6F4EE;
-      padding: 40px 24px 34px;
+    /* 헤더 & 로고 */
+    .header {
       text-align: center;
-      border-bottom: 4px solid var(--moss);
-      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(246, 244, 238, 0.12);
-      border: 1px solid rgba(230, 199, 200, 0.35);
-      color: #F2E3E4;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      letter-spacing: -0.2px;
-    }
-
-    .brand-logo {
-      width: 240px;
-      max-width: 82%;
+    .logo-wrap {
+      width: 140px;
       height: auto;
-      margin: 4px auto 10px;
-      display: block;
-      /* 검은색·흰배경 로고를 딥 포레스트 배경에서 아이보리/화이트로 반전 표시 */
-      filter: invert(1) brightness(1.05);
-      mix-blend-mode: screen;
-    }
-
-    .hero h1 {
-      font-size: 16px;
-      font-weight: 700;
-      color: #D4DFCE;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: #E8ECE5;
-    }
-
-    .content {
-      padding: 20px 18px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      flex: 1;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--ivory);
-      color: var(--forest);
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .btn.primary {
-      background: var(--forest);
-      color: #F6F4EE;
-      border-color: var(--forest);
-      box-shadow: 0 6px 16px rgba(27, 46, 23, 0.22);
-    }
-
-    .btn.accent {
-      background: var(--moss);
-      color: #F6F4EE;
-      border-color: var(--moss);
-    }
-
-    .btn .sub {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 400;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-
-    .btn .arrow { font-size: 16px; opacity: 0.8; }
-
-    .card {
-      background: var(--ivory);
-      border-radius: 16px;
-      padding: 18px;
-      border: 1px solid var(--border);
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--forest);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .event-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .event-list li {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--text);
-      padding-left: 10px;
-      border-left: 3px solid var(--moss);
-    }
-
-    .event-list strong { color: var(--forest); }
-
-    .duo {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .duo-box {
-      background: var(--moss-soft);
-      border-radius: 12px;
-      padding: 14px 12px;
-      border: 1px solid #D5E0D0;
-    }
-
-    .duo-box.night {
-      background: var(--forest);
-      color: #F6F4EE;
-      border-color: var(--forest);
-    }
-
-    .duo-box .tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--moss);
       margin-bottom: 4px;
     }
 
-    .duo-box.night .tag { color: var(--blossom); }
-
-    .duo-box h3 {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .duo-box p {
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    .duo-box.night p { color: #D7E0D3; }
-
-    .footer {
-      background: #ECEAE2;
-      padding: 20px 18px 28px;
-      font-size: 12px;
-      line-height: 1.6;
-      color: var(--muted);
-      border-top: 1px solid #DAD6CB;
-    }
-
-    .footer strong { color: var(--forest); }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 25, 12, 0.72);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
+    .logo-wrap img {
       width: 100%;
-      max-width: 400px;
-      background: var(--cream);
-      border-radius: 18px;
-      overflow: hidden;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      height: auto;
+      display: block;
+      object-fit: contain;
     }
 
-    .modal-header {
-      background: var(--forest);
-      color: #F6F4EE;
-      padding: 18px 20px;
-      display: flex;
-      justify-content: space-between;
+    .location-badge {
+      display: inline-flex;
       align-items: center;
+      gap: 5px;
+      background-color: var(--forest-dark);
+      color: var(--bg-cream);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: -0.2px;
     }
 
-    .modal-header h2 { font-size: 16px; font-weight: 700; }
-
-    .close-btn {
-      background: none;
-      border: none;
-      color: #F6F4EE;
-      font-size: 22px;
-      cursor: pointer;
-      line-height: 1;
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-top: 2px;
     }
 
-    .modal-body {
-      padding: 16px;
+    /* SNS · 채널 SVG 아이콘 바 */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 6px 0 4px;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--forest-dark);
+      color: var(--bg-cream);
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 3px 8px rgba(27, 46, 23, 0.16);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .social-btn svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    /* 섹션 타이틀 */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: -8px;
+      padding-left: 4px;
+    }
+
+    /* 대관 패키지 카드 */
+    .package-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(27, 46, 23, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .price-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .price-card .pill {
+    .badge-pill {
       display: inline-block;
-      background: var(--moss);
-      color: #F6F4EE;
+      align-self: flex-start;
+      background-color: var(--moss-green);
+      color: var(--bg-cream);
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
     }
 
-    .price-main {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--forest);
-      background: var(--moss-soft);
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin: 6px 0 8px;
+    .package-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--forest-dark);
     }
 
-    .price-card p {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--text);
+    .package-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--moss-green);
     }
 
-    .notice {
-      background: #fff;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .notice strong {
-      display: block;
-      color: var(--forest);
-      margin-bottom: 6px;
+    .package-desc {
       font-size: 13px;
+      color: var(--text-sub);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .btn-reserve {
+      margin-top: 6px;
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--forest-dark);
+      color: var(--bg-cream);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 0;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-reserve:hover {
+      opacity: 0.9;
+    }
+
+    /* 공통 안내 박스 */
+    .info-box {
+      background-color: rgba(59, 91, 50, 0.08);
+      border: 1px solid rgba(59, 91, 50, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--forest-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* 하단 푸터 */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer a {
+      color: var(--forest-dark);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="hero">
-      <div class="badge">원주시 우산동 꿈드림센터 B1</div>
-      <img src="logo.png" alt="WonOrigin 로고" class="brand-logo" />
-      <h1>CAFE 원오리진</h1>
-      <p>낮에는 커피와 소모임,<br />밤에는 하이볼과 야장 — 우산천의 숲 아지트</p>
-    </header>
+  <main class="container">
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="WonOrigin 로고" />
+      </div>
+      <span class="location-badge">📍 꿈드림센터 지하 1층</span>
+      <p class="subtitle">원주 우산동 아늑한 청년 문화카페 & 프라이빗 대관 공간</p>
 
-    <main class="content">
-      <section class="btn-group">
-        <!-- 공간 대관 신청 (네이버 예약 활성화 전: 카톡 채널 임시 연결) -->
-        <a class="btn primary" href="https://pf.kakao.com/_SWrDX" target="_blank" rel="noopener">
-          <div>
-            공간 대관 신청하기
-            <span class="sub">네이버 예약 오픈 준비중 · 카톡 채널 문의</span>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-
-        <!-- 대관 가격표 팝업 -->
-        <button class="btn accent" type="button" onclick="openModal()">
-          <div>
-            대관 가격표 & 이용 안내
-            <span class="sub">부분 대관 0원 / 실내 전체 대관</span>
-          </div>
-          <span class="arrow">+</span>
-        </button>
-
-        <!-- 공식 홈페이지 -->
-        <a class="btn" href="https://wonorigin.com" target="_blank" rel="noopener">
-          <div>
-            공식 홈페이지
-            <span class="sub">wonorigin.com</span>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-
+      <!-- SNS · 채널 SVG 아이콘 바 -->
+      <nav class="social-links" aria-label="공식 채널 링크">
         <!-- 인스타그램 -->
-        <a class="btn" href="https://www.instagram.com/cafe_won_origin/" target="_blank" rel="noopener">
-          <div>
-            인스타그램 · 행사 소식
-            <span class="sub">@cafe_won_origin</span>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-
-        <!-- 네이버 블로그 -->
-        <a class="btn" href="https://blog.naver.com/usan_dreamday" target="_blank" rel="noopener">
-          <div>
-            네이버 블로그
-            <span class="sub">우산동 꿈드림 소식 · 이야기</span>
-          </div>
-          <span class="arrow">→</span>
+        <a href="https://www.instagram.com/cafe_won_origin/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="인스타그램">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
         </a>
 
         <!-- 카카오톡 채널 -->
-        <a class="btn" href="https://pf.kakao.com/_SWrDX" target="_blank" rel="noopener">
-          <div>카카오톡 채널 문의</div>
-          <span class="arrow">→</span>
+        <a href="https://pf.kakao.com/_SWrDX" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="카카오톡 채널">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3c-4.97 0-9 3.185-9 7.115 0 2.557 1.707 4.8 4.27 6.054l-.78 2.94c-.068.257.22.464.442.318l3.527-2.337c.5.07 1.015.107 1.541.107 4.97 0 9-3.185 9-7.115C21 6.185 16.97 3 12 3z"/>
+          </svg>
+        </a>
+
+        <!-- 네이버 블로그 -->
+        <a href="https://blog.naver.com/usan_dreamday" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="네이버 블로그">
+          <svg viewBox="0 0 24 24">
+            <path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z" transform="scale(0.65) translate(6.5, 6.5)"/>
+          </svg>
         </a>
 
         <!-- 네이버 지도 -->
-        <a class="btn" href="https://map.naver.com/p/entry/place/3985645429" target="_blank" rel="noopener">
-          <div>네이버 지도 길찾기</div>
-          <span class="arrow">→</span>
-        </a>
-      </section>
-
-      <section class="card">
-        <div class="card-title">이번 주 소식 & 이벤트</div>
-        <ul class="event-list">
-          <li><strong>금·토 저녁</strong> 우산천 하이볼 야장 & 버스킹 운영</li>
-          <li><strong>퀘스트 전단지 쿠폰</strong> 절취선 지참 시 첫 잔 하이볼 1,000원 할인</li>
-          <li><strong>상생 이벤트</strong> 우산천 상점가 당일 영수증 인증 시 스탬프 +1개</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <div class="card-title">원오리진 즐기기</div>
-        <div class="duo">
-          <div class="duo-box">
-            <div class="tag">DAY</div>
-            <h3>카페 & 모임</h3>
-            <p>커피 · 디저트<br />콘센트 · Wi-Fi<br />부분 대관 0원</p>
-          </div>
-          <div class="duo-box night">
-            <div class="tag">NIGHT</div>
-            <h3>하이볼 & 야장</h3>
-            <p>시그니처 하이볼<br />야외 스트링 라이트<br />버스킹 · 커뮤니티</p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <strong>CAFE 원오리진 (WonOrigin)</strong><br />
-      운영: 꿈을 펴는 우산마을관리 사회적협동조합<br />
-      주소: 강원특별자치도 원주시 우산초교길 28-7 꿈드림센터 지하 1층 (B1)
-    </footer>
-  </div>
-
-  <div class="modal-backdrop" id="priceModal" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>공간 대관 가격표 & 안내</h2>
-        <button class="close-btn" type="button" onclick="closeModal()">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="price-card">
-          <span class="pill">① 부분 대관 (소모임·스터디)</span>
-          <p>대상: 실내 테이블 존 (6~12인)</p>
-          <div class="price-main">기본 2시간 | 대관료 0원 (1인 1음료)</div>
-          <p>예약금: 20,000원 (당일 음료 결제 시 차감)<br />혜택: 콘센트·Wi-Fi / 청년 모임 우선 배정</p>
-        </div>
-
-        <div class="price-card">
-          <span class="pill">② 실내 전체 대관 (워크숍·클래스·파티)</span>
-          <p>대상: 카페 실내 전체 (기준 8인 / 최대 25인)</p>
-          <div class="price-main">기본 2시간 | 평일 60,000원 / 주말 75,000원</div>
-          <p>기준 인원 초과 시 1인당 5,000원 추가<br />추가 시간당 25,000원 | 청소 보증금 30,000원<br />혜택: 빔프로젝터·무선마이크·Wi-Fi 무료<br />음료·하이볼 패키지 추가 시 10% 할인</p>
-        </div>
-
-        <div class="notice">
-          <strong>이용 및 예약 안내</strong>
-          • 최소 3일 전 예약 신청 (24시간 내 입금 시 확정)<br />
-          • 외부 음료 및 주류 반입 금지 (다과·도시락 사전 협의)<br />
-          • 퇴실 전 원상복구 및 분리수거 후 사진 전송 시 보증금 반환<br />
-          • 환불: 7일 전 100% / 3~6일 전 50% / 2일 전~당일 불가
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function openModal() {
-      document.getElementById('priceModal').classList.add('open');
-    }
-    function closeModal() {
-      document.getElementById('priceModal').classList.remove('open');
-    }
-  </script>
-</body>
-</html>
+        <a href="
