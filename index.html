@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <!-- QR·링크 전용: 네이버/구글 검색 노출 차단 -->
   <meta name="robots" content="noindex, nofollow" />
   <title>CAFE 원오리진 (WonOrigin)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,7 +43,6 @@
       flex-direction: column;
     }
 
-    /* 헤더 - 딥 포레스트 & 이끼 무드 */
     .hero {
       background:
         radial-gradient(circle at 82% 24%, rgba(230, 199, 200, 0.16), transparent 42%),
@@ -95,7 +93,6 @@
       color: #E8ECE5;
     }
 
-    /* 본문 */
     .content {
       padding: 20px 18px 32px;
       display: flex;
@@ -104,7 +101,6 @@
       flex: 1;
     }
 
-    /* 주요 버튼 그룹 */
     .btn-group {
       display: flex;
       flex-direction: column;
@@ -153,7 +149,6 @@
 
     .btn .arrow { font-size: 16px; opacity: 0.8; }
 
-    /* 카드 */
     .card {
       background: var(--ivory);
       border-radius: 16px;
@@ -188,7 +183,6 @@
 
     .event-list strong { color: var(--forest); }
 
-    /* 낮/밤 그리드 */
     .duo {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -231,7 +225,6 @@
 
     .duo-box.night p { color: #D7E0D3; }
 
-    /* 푸터 */
     .footer {
       background: #ECEAE2;
       padding: 20px 18px 28px;
@@ -243,7 +236,6 @@
 
     .footer strong { color: var(--forest); }
 
-    /* 대관 가격표 모달 */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -349,18 +341,16 @@
 </head>
 <body>
   <div class="app">
-    <!-- 헤더 -->
     <header class="hero">
-      <div class="badge">원주시 우산동 꿈드림센터 1F</div>
+      <div class="badge">원주시 우산동 꿈드림센터 B1</div>
       <div class="brand-script">WonOrigin</div>
       <h1>CAFE 원오리진</h1>
       <p>낮에는 커피와 소모임,<br />밤에는 하이볼과 야장 — 우산천의 숲 아지트</p>
     </header>
 
     <main class="content">
-      <!-- 핵심 액션 버튼 -->
       <section class="btn-group">
-        <!-- 아래 href에 실제 구글 폼 링크를 넣으세요 -->
+        <!-- 공간 대관 신청 (구글 폼 연결 시 href 수정) -->
         <a class="btn primary" href="https://forms.google.com" target="_blank" rel="noopener">
           <div>
             공간 대관 신청하기
@@ -369,6 +359,7 @@
           <span class="arrow">→</span>
         </a>
 
+        <!-- 대관 가격표 팝업 -->
         <button class="btn accent" type="button" onclick="openModal()">
           <div>
             대관 가격표 & 이용 안내
@@ -377,26 +368,46 @@
           <span class="arrow">+</span>
         </button>
 
-        <!-- 아래 href에 실제 네이버 지도 링크를 넣으세요 -->
-        <a class="btn" href="https://map.naver.com" target="_blank" rel="noopener">
-          <div>네이버 지도 길찾기</div>
+        <!-- 공식 홈페이지 -->
+        <a class="btn" href="https://wonorigin.com" target="_blank" rel="noopener">
+          <div>
+            공식 홈페이지
+            <span class="sub">wonorigin.com</span>
+          </div>
           <span class="arrow">→</span>
         </a>
 
-        <!-- 아래 href에 실제 인스타그램 링크를 넣으세요 -->
-        <a class="btn" href="https://instagram.com" target="_blank" rel="noopener">
-          <div>인스타그램 · 행사 소식</div>
+        <!-- 인스타그램 -->
+        <a class="btn" href="https://www.instagram.com/cafe_won_origin/" target="_blank" rel="noopener">
+          <div>
+            인스타그램 · 행사 소식
+            <span class="sub">@cafe_won_origin</span>
+          </div>
           <span class="arrow">→</span>
         </a>
 
-        <!-- 아래 href에 실제 카카오 채널 링크를 넣으세요 -->
-        <a class="btn" href="https://pf.kakao.com" target="_blank" rel="noopener">
+        <!-- 네이버 블로그 -->
+        <a class="btn" href="https://blog.naver.com/usan_dreamday" target="_blank" rel="noopener">
+          <div>
+            네이버 블로그
+            <span class="sub">우산동 꿈드림 소식 · 이야기</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- 카카오톡 채널 -->
+        <a class="btn" href="https://pf.kakao.com/_SWrDX" target="_blank" rel="noopener">
           <div>카카오톡 채널 문의</div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- 네이버 지도 -->
+        <a class="btn" href="https://map.naver.com/p/entry/place/3985645429" target="_blank" rel="noopener">
+          <div>네이버 지도 길찾기</div>
           <span class="arrow">→</span>
         </a>
       </section>
 
-      <!-- 이번 주 소식 -->
       <section class="card">
         <div class="card-title">이번 주 소식 & 이벤트</div>
         <ul class="event-list">
@@ -406,7 +417,6 @@
         </ul>
       </section>
 
-      <!-- 공간 소개 -->
       <section class="card">
         <div class="card-title">원오리진 즐기기</div>
         <div class="duo">
@@ -424,15 +434,13 @@
       </section>
     </main>
 
-    <!-- 하단 정보 -->
     <footer class="footer">
       <strong>CAFE 원오리진 (WonOrigin)</strong><br />
       운영: 꿈을 펴는 우산마을관리 사회적협동조합<br />
-      주소: 강원특별자치도 원주시 우산초교길 28-7 꿈드림센터 1F
+      주소: 강원특별자치도 원주시 우산초교길 28-7 꿈드림센터 지하 1층 (B1)
     </footer>
   </div>
 
-  <!-- 대관 가격표 팝업 -->
   <div class="modal-backdrop" id="priceModal" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-header">
@@ -449,9 +457,9 @@
 
         <div class="price-card">
           <span class="pill">② 실내 전체 대관 (워크숍·클래스·파티)</span>
-          <p>대상: 카페 실내 전체</p>
+          <p>대상: 카페 실내 전체 (기준 8인 / 최대 25인)</p>
           <div class="price-main">기본 2시간 | 평일 60,000원 / 주말 75,000원</div>
-          <p>추가 시간당 25,000원 | 청소 보증금 30,000원<br />혜택: 빔프로젝터·무선마이크·Wi-Fi 무료<br />음료·하이볼 패키지 추가 시 20% 할인</p>
+          <p>기준 인원 초과 시 1인당 5,000원 추가<br />추가 시간당 25,000원 | 청소 보증금 30,000원<br />혜택: 빔프로젝터·무선마이크·Wi-Fi 무료<br />음료·하이볼 패키지 추가 시 10% 할인</p>
         </div>
 
         <div class="notice">
